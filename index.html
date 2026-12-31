@@ -1,0 +1,690 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#4A0912">
+
+<title>A Little Something For Sky ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Poppins:wght@300;400;500&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(
+    ellipse at 50% 45%,
+    #761c2a 0%,
+    #4A0912 52%,
+    #26040a 100%
+  );
+  color: #fff8ef;
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .12;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E");
+  z-index: 5;
+}
+
+.scene {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 16px;
+  text-align: center;
+  position: relative;
+}
+
+.intro {
+  margin-bottom: 48px;
+  animation: fadeIn 1.5s ease both;
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 5px;
+  color: #e7b9a0;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+}
+
+.intro h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(30px, 7vw, 43px);
+  font-weight: 500;
+  font-style: italic;
+  color: #fff0e4;
+}
+
+.intro p {
+  margin-top: 12px;
+  font-size: 12px;
+  color: #e2b9b5;
+  letter-spacing: 1px;
+}
+
+/* ENVELOPE */
+
+.envelope-area {
+  width: min(340px, 90vw);
+  height: 245px;
+  position: relative;
+  perspective: 1000px;
+  animation: fadeIn 1.8s ease both;
+}
+
+.envelope {
+  position: absolute;
+  width: 100%;
+  height: 190px;
+  bottom: 0;
+  background: #26030a;
+  border-radius: 5px;
+  box-shadow: 0 22px 60px rgba(0,0,0,.5);
+  border: 1px solid rgba(212,158,135,.22);
+}
+
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  background: #35060e;
+  border-radius: 5px;
+}
+
+.envelope-front {
+  position: absolute;
+  inset: 0;
+  background: #26030a;
+  clip-path: polygon(
+    0 0, 50% 62%, 100% 0,
+    100% 100%, 0 100%
+  );
+  border-radius: 5px;
+  z-index: 4;
+}
+
+.envelope-side {
+  position: absolute;
+  inset: 0;
+  background: #410711;
+  clip-path: polygon(0 0, 50% 55%, 0 100%);
+  z-index: 3;
+}
+
+.envelope-right {
+  position: absolute;
+  inset: 0;
+  background: #35050c;
+  clip-path: polygon(100% 0, 50% 55%, 100% 100%);
+  z-index: 3;
+}
+
+.flap {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 120px;
+  background: #4a0914;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transition: transform 1s ease;
+  z-index: 6;
+}
+
+.seal {
+  position: absolute;
+  left: 50%;
+  top: 87px;
+  transform: translateX(-50%);
+  z-index: 7;
+  width: 40px;
+  height: 40px;
+  background: #a34b50;
+  border: 1px solid #e3a99c;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #ffe6da;
+  font-size: 19px;
+  box-shadow: 0 3px 12px rgba(0,0,0,.35);
+  transition: opacity .4s;
+}
+
+/* LETTER SLIDES OUT */
+
+.peek-letter {
+  position: absolute;
+  width: 86%;
+  height: 170px;
+  background: #fff8ef;
+  left: 7%;
+  bottom: 15px;
+  border-radius: 3px;
+  transition: transform 1.2s cubic-bezier(.2,.8,.2,1);
+  z-index: 2;
+  padding: 25px;
+  color: #681e27;
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  font-style: italic;
+}
+
+.peek-letter-content {
+  text-align: center;
+  margin-top: 35px;
+}
+
+.is-open .flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.is-open .seal {
+  opacity: 0;
+}
+
+.is-open .peek-letter {
+  transform: translateY(-145px);
+  z-index: 5;
+}
+
+/* BUTTON */
+
+.open-button {
+  margin-top: 40px;
+  padding: 13px 28px;
+  background: transparent;
+  color: #f6d9ca;
+  border: 1px solid rgba(246,217,202,.5);
+  border-radius: 40px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.open-button:hover {
+  background: rgba(255,255,255,.09);
+  border-color: #fff;
+}
+
+.hint {
+  margin-top: 17px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #d4a5a0;
+}
+
+/* FULL LETTER SCREEN */
+
+.letter-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+  background: rgba(23, 1, 5, .88);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .9s ease, visibility .9s;
+}
+
+.letter-screen.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* PAPER */
+
+.paper {
+  width: min(540px, 100%);
+  max-height: 91svh;
+  overflow-y: auto;
+  background: #fff8ef;
+  color: #442b29;
+  padding: 35px 27px 40px;
+  border-radius: 4px;
+  box-shadow: 0 20px 80px rgba(0,0,0,.5);
+  transform: translateY(50px) scale(.96);
+  transition: transform .9s cubic-bezier(.2,.8,.2,1);
+  scrollbar-width: thin;
+  scrollbar-color: #c49b85 #fff8ef;
+  text-align: left;
+  border: 1px solid #ead8c6;
+}
+
+.visible .paper {
+  transform: translateY(0) scale(1);
+}
+
+.top-caption {
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 14px;
+  color: #a36b60;
+  margin-bottom: 28px;
+}
+
+.paper h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+  color: #742a36;
+  margin-bottom: 22px;
+  font-weight: 600;
+}
+
+.paper p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 19px;
+  line-height: 1.7;
+  margin-bottom: 19px;
+  color: #493330;
+}
+
+.paper strong {
+  color: #8c293c;
+  font-weight: 700;
+}
+
+.heart-divider {
+  text-align: center;
+  color: #ae5965;
+  letter-spacing: 10px;
+  margin: 27px 0;
+}
+
+.paper .closing {
+  margin-top: 27px;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 21px;
+  line-height: 1.7;
+  color: #782b3b;
+}
+
+.paper .signature {
+  text-align: right;
+  margin-top: 25px;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  color: #782b3b;
+  font-size: 21px;
+}
+
+.bottom-note {
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 13px;
+  color: #a36b60;
+  margin-top: 25px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 400px) {
+  .scene {
+    padding: 20px 12px;
+  }
+
+  .intro {
+    margin-bottom: 38px;
+  }
+
+  .paper {
+    padding: 25px 20px 30px;
+  }
+
+  .paper p {
+    font-size: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- FIRST SCREEN -->
+
+<main class="scene">
+
+  <div class="intro">
+
+    <div class="eyebrow">
+      A LITTLE NEW YEAR SURPRISE
+    </div>
+
+    <h1>For My Sky ❤️</h1>
+
+    <p>
+      Something special is waiting for you...
+    </p>
+
+  </div>
+
+
+  <!-- ENVELOPE -->
+
+  <div class="envelope-area" id="envelopeArea">
+
+    <div class="envelope" id="envelope">
+
+      <div class="envelope-back"></div>
+
+      <div class="peek-letter">
+
+        <div class="peek-letter-content">
+
+          A letter for you...
+
+          <div style="font-size:24px; margin-top:10px;">
+            ♥
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="envelope-side"></div>
+
+      <div class="envelope-right"></div>
+
+      <div class="envelope-front"></div>
+
+      <div class="flap"></div>
+
+      <div class="seal">
+        ♥
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <button class="open-button" id="openButton">
+
+    OPEN YOUR LETTER ♥ 
+
+  </button>
+
+  <p class="hint" id="hint">
+    Tap once to open the envelope
+  </p>
+
+</main>
+
+
+<!-- COMPLETE LETTER -->
+
+<div class="letter-screen" id="letterScreen">
+
+  <article class="paper">
+
+    <div class="top-caption">
+      A little letter, written with lots of love. ❤️
+    </div>
+
+
+    <h2>To My Sky, ❤️</h2>
+
+
+    <p>
+      Before this new year begins, there's something I want
+      you to know... You're my first text of the New Year,
+      just like you're one of the very first thoughts my
+      heart carries into it. And honestly, I wouldn't have
+      wanted it any other way.
+    </p>
+
+
+    <p>
+      The last year has been nothing less than a roller
+      coaster for us. We've had moments when everything
+      felt so beautiful, when we laughed, smiled, shared
+      the smallest things and made memories that I'll
+      always hold close to my heart. And then there were
+      moments when we felt distant, when things weren't
+      so easy, when misunderstandings came between us
+      and even talking to each other felt difficult.
+    </p>
+
+
+    <p>
+      But through all those highs and lows, one thing
+      never really changed for me —
+      <strong>how special you are and how much you
+      mean to me.</strong>
+    </p>
+
+
+    <p>
+      I don't know what this New Year has planned for us,
+      but I genuinely hope it brings a softer, happier
+      and more beautiful chapter into our story. I hope
+      we understand each other a little better,
+      communicate a little more, fight a little less
+      and slowly find our way back to those little
+      moments that once made us so happy.
+    </p>
+
+
+    <p>
+      I don't expect every day to be perfect. I just hope
+      that even on the difficult days, we choose
+      understanding over distance, patience over
+      misunderstandings and kindness over ego.
+      Because I believe the most beautiful relationships
+      aren't the ones that never face difficult days,
+      but the ones that learn how to make those days
+      a little easier together.
+    </p>
+
+
+    <p>
+      And Sky, there's one wish I want to make for every
+      New Year that comes after this one. I don't just
+      wish to spend this year with you.
+      <strong>I wish to celebrate every New Year of my
+      life with you.</strong>
+    </p>
+
+
+    <p>
+      I want to grow older with you, look back at all
+      the years we've spent together, laugh about our
+      silly fights, remember our beautiful memories
+      and feel grateful that, despite all the ups and
+      downs, we kept finding reasons to smile again.
+    </p>
+
+
+    <p>
+      I want you to be there when another year ends
+      and a new one begins. I want your name to be
+      the first one I type, your voice to be one of
+      the first things I hear and your smile to be
+      one of the reasons I look forward to another
+      beautiful year.
+    </p>
+
+
+    <p>
+      Maybe I cannot promise that life will always
+      be easy, or that we'll never have disagreements.
+      But I can promise that my wish is to keep growing,
+      understanding and becoming better, and to make
+      life a little more beautiful with you in it.
+    </p>
+
+
+    <div class="heart-divider">
+      ♥ ♥ ♥
+    </div>
+
+
+    <h2 style="text-align:center;">
+      Happy New Year, Sky! ❤️
+    </h2>
+
+
+    <p>
+      Here's to new beginnings, healing, understanding,
+      countless smiles, silly conversations, little
+      moments and hopefully a much more beautiful us.
+    </p>
+
+
+    <p>
+      And if I get to make just one wish tonight,
+      it would be this — may this be one of the many
+      New Years we get to welcome together. May we
+      have countless more midnight wishes, memories
+      to look back on and reasons to be thankful for
+      having each other in our lives.
+    </p>
+
+
+    <p>
+      I don't know exactly what every coming year
+      will look like, but I know what I'd love to
+      see in all of them: a little happiness, a lot
+      of love, and you somewhere in every chapter.
+    </p>
+
+
+    <p class="closing">
+
+      Because I don't just want you in my New Year...
+
+      <br>
+
+      I want you in all the years of my life. ❤️
+
+    </p>
+
+
+    <div class="signature">
+
+      With lots of love,
+
+      <br>
+
+      Yours. ❤️
+
+    </div>
+
+
+    <div class="heart-divider">
+      ♡ &nbsp; ♡ &nbsp; ♡
+    </div>
+
+
+    <div class="bottom-note">
+
+      A new year. A thousand wishes.
+      One special person.
+
+    </div>
+
+  </article>
+
+</div>
+
+
+<!-- JAVASCRIPT: ENVELOPE ANIMATION -->
+
+<script>
+
+const envelopeArea =
+  document.getElementById("envelopeArea");
+
+const openButton =
+  document.getElementById("openButton");
+
+const hint =
+  document.getElementById("hint");
+
+const letterScreen =
+  document.getElementById("letterScreen");
+
+let stage = 0;
+
+
+openButton.addEventListener("click", () => {
+
+  if (stage === 0) {
+
+    // FIRST TAP: OPEN ENVELOPE
+
+    envelopeArea.classList.add("is-open");
+
+    openButton.textContent =
+      "READ YOUR LETTER ❤️";
+
+    hint.textContent =
+      "One more little tap...";
+
+    stage = 1;
+
+  }
+
+  else if (stage === 1) {
+
+    // SECOND TAP: REVEAL COMPLETE LETTER
+
+    letterScreen.classList.add("visible");
+
+    openButton.style.display = "none";
+
+    hint.style.display = "none";
+
+    document.body.style.overflow = "hidden";
+
+    stage = 2;
+
+  }
+
+});
+
+</script>
+
+</body>
+</html>
